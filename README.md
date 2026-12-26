@@ -2,6 +2,10 @@
 
 **Keep important document deadlines organized in one place.**
 
+<https://renewmate-tau.vercel.app>
+
+**[🚀 Open Live Demo](https://renewmate-tau.vercel.app)**
+
 RenewMate is a React application that helps users organize important document expiry dates, monitor upcoming renewals, and access general renewal guidance. Its dashboard brings document status and upcoming deadlines together so users can plan ahead.
 
 > **Privacy note:** RenewMate is a browser-based assignment project. Do not enter real CNIC, passport, account, or other sensitive identification numbers, and do not store scans of official documents. Use a document nickname and expiry date only. Records are stored in the current browser with `localStorage`; there is no account or cloud backup.
@@ -93,7 +97,7 @@ src/
   pages/        Dashboard and application pages
   App.jsx       Application routes and providers
   main.jsx      React entry point
-  styles.css    Application styles
+  styles.css    Responsive styling
 public/         Static assets
 check-logic.mjs Logic checks
 ```
