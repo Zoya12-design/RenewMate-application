@@ -1,50 +1,70 @@
 # RenewMate — Smart Document Expiry & Renewal Assistant
 
-RenewMate is a React application that helps people keep track of important document expiry dates and renewal deadlines. It is designed to reduce missed renewals by keeping document nicknames, dates, reminder windows, and renewal guidance together in one place.
+**Keep important document deadlines organized in one place.**
 
-> **Privacy first:** Do not enter CNIC numbers, passport numbers, account numbers, vehicle registration numbers, or upload scans. Use a nickname (for example, "Household CNIC") and dates only. Data is stored in the current browser using localStorage; there is no account or backend.
+RenewMate is a React application that helps users organize important document expiry dates, monitor upcoming renewals, and access general renewal guidance. Its dashboard brings document status and upcoming deadlines together so users can plan ahead.
+
+> **Privacy note:** RenewMate is a browser-based assignment project. Do not enter real CNIC, passport, account, or other sensitive identification numbers, and do not store scans of official documents. Use a document nickname and expiry date only. Records are stored in the current browser with `localStorage`; there is no account or cloud backup.
 
 ## Features
 
-- **Dashboard:** Total, valid, expiring-soon, and expired document counts, plus an attention list.
-- **Document management:** Add, edit, and delete reminders for CNIC, passport, driving licence, vehicle registration, insurance, student ID, certificates, and other supported categories.
-- **Expiry tracking:** Status is calculated from the expiry date and each document's reminder window.
-- **Calendar:** Browse expiry dates by month and inspect documents due on a selected day.
-- **Search and filters:** Search nicknames, issuers, and notes; filter by category/status and sort the results.
-- **Renewal guides:** Read general guidance and follow links to relevant issuing authorities. RenewMate does not submit applications.
-- **Preferences and backup:** Set a default reminder window, export a JSON backup, and import a previous backup.
-- **Privacy checks:** Forms reject common CNIC/passport patterns and long number strings.
+- **Dashboard overview** — See total, valid, expiring-soon, and expired document counts.
+- **Document management** — Add, edit, and delete document reminders across supported categories.
+- **Expiry tracking** — Automatically calculate document status from its expiry date and reminder window.
+- **Calendar view** — Review expiry dates by month and inspect documents due on a selected day.
+- **Search and filters** — Find records by nickname, issuer, or notes; filter and sort the list.
+- **Renewal guides** — Read general renewal guidance and visit relevant issuing-authority websites.
+- **Preferences and backups** — Configure a default reminder window and export/import JSON backups.
+- **Privacy checks** — Validate entries to discourage storing common identity-number patterns.
 
 ## Tech stack
 
-- React 19
-- Vite 7
-- JavaScript (ES modules)
-- React Router
-- CSS
-- Browser localStorage
+| Technology | Role |
+|---|---|
+| React 19 | Component-based user interface |
+| Vite 7 | Development server and production build |
+| JavaScript | Application logic |
+| React Router | Client-side page navigation |
+| CSS | Responsive styling |
+| localStorage | Browser-side data persistence |
 
-## Run locally
+## Screenshots
 
-### Requirements
+Add screenshots captured from your running application to a `screenshots/` directory, then embed them here. Suggested files:
+
+- `screenshots/dashboard.png`
+- `screenshots/documents.png`
+- `screenshots/calendar.png`
+
+For example, after adding the Dashboard screenshot:
+
+```md
+![RenewMate dashboard](screenshots/dashboard.png)
+```
+
+Only include screenshots that genuinely show the current application.
+
+## Getting started
+
+### Prerequisites
 
 - Node.js (LTS recommended)
 - npm
 
-### Install and start
+### Run locally
 
 ```bash
-git clone git@github.com:Zoya12-design/RenewMate-application.git
+git clone https://github.com/Zoya12-design/RenewMate-application.git
 cd RenewMate-application
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually http://localhost:5173).
+Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-### Verify the project
+### Build and test
 
-Create a production build:
+Create the production build:
 
 ```bash
 npm run build
@@ -56,42 +76,60 @@ Run the document/date/privacy logic checks:
 npm run test:logic
 ```
 
-## Main project structure
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Project structure
 
 ```text
 src/
-  components/   Reusable layout, form, modal, icon and status components
+  components/   Reusable UI components
   context/      Shared application state
   data/         Document categories and renewal guide content
-  lib/          Date, document, privacy and local-storage helpers
-  pages/        Dashboard, documents, calendar, guides and settings
-  App.jsx       Application routes and provider
+  lib/          Date, document, privacy, and storage helpers
+  pages/        Dashboard and application pages
+  App.jsx       Application routes and providers
   main.jsx      React entry point
-  styles.css    Responsive application styles
+  styles.css    Application styles
 public/         Static assets
-check-logic.mjs Logic checks for document validation and expiry calculations
+check-logic.mjs Logic checks
 ```
 
-## Session 17 assignment workflow
+## How it works
 
-1. Verify Node.js and npm with `node -v` and `npm -v`.
-2. Start the existing Vite React project with the commands above.
-3. Capture a screenshot of the initial Vite React starter **if you saved it before building the app**. Do not recreate or mislabel a screenshot as historical evidence.
-4. Open this repository folder in Cursor and capture a screenshot showing the project files.
-5. Run RenewMate locally and capture screenshots of the completed application.
-6. Run `npm run build` and `npm run test:logic`; resolve any failures before submission.
+1. Add a document using a nickname, category, issuer/details as applicable, and expiry date.
+2. RenewMate calculates its current status based on the expiry date and configured reminder window.
+3. Use the dashboard, document list, and calendar to review upcoming deadlines.
+4. Export a JSON backup from the app's backup controls to keep a copy of browser data.
 
-## Assignment description
+## Assignment: Session 17
 
-**Idea:** RenewMate is a document expiry and renewal assistant. People can forget the expiry dates of identity documents, licences, insurance policies, student cards, and certificates. RenewMate provides one place to record document nicknames and dates, see expiry status, review upcoming deadlines, and find general renewal guidance.
+This project was developed for the **Vibe Coding & AI Agents — Batch 20** React application assignment.
 
-**Core features:** Dashboard statistics, document add/edit/delete, expiry status calculation, calendar, search and filters, renewal guides, browser-based data persistence, and JSON backup/import.
+**Problem:** People can lose track of expiry dates for identity documents, licences, insurance policies, student cards, and certificates.
 
-**Improvements:** Responsive dashboard layout, reusable React components, form validation, privacy checks for sensitive identity-number patterns, date-aware status calculations, and automated logic checks.
+**Solution:** RenewMate provides a single place to record document reminders, check expiry status, review deadlines on a calendar, and read general renewal guidance.
 
-## Important limitations
+**Key implementation areas:** React components and routing, shared application state, form validation, date calculations, browser persistence, JSON backup/import, and logic checks.
 
-- This is an assignment MVP; it has no backend, authentication, or cross-device sync.
-- localStorage data belongs to the current browser/device. Export a backup before clearing browser data.
-- In-app status and attention indicators update when the application is open. They are not a guaranteed background push-notification service.
-- Renewal instructions and external authority rules can change. Confirm current requirements with the issuing authority before applying or paying fees.
+## Limitations
+
+- This is an assignment MVP; it does not include user accounts, a backend, or cross-device synchronization.
+- Data is stored in the current browser. Export a backup before clearing browser data or changing devices.
+- Expiry indicators update while the application is in use; they are not a guaranteed background or push-notification service.
+- Renewal requirements may change. Confirm current instructions, fees, and documents with the relevant issuing authority.
+
+## Author
+
+**Zoya Hulio**
+
+- GitHub: [@Zoya12-design](https://github.com/Zoya12-design)
+- Portfolio: [zoya-hulio-portfolio.netlify.app](https://zoya-hulio-portfolio.netlify.app)
+- LinkedIn: [linkedin.com/in/zoya-hulio](https://linkedin.com/in/zoya-hulio)
+
+---
+
+*Built with React and Vite.*
